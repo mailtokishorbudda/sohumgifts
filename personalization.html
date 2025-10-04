@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalization Studio | Sohum Gifts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reuse all CSS from about page */
+        :root {
+            --primary: #2a6b3f;
+            --secondary: #d4af37;
+            --accent: #9c6f44;
+            --light: #f8f5f0;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --valentine: #e12d59;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-img:before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%, 50% 0);
+            opacity: 0.8;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-icons a {
+            margin-left: 20px;
+            color: var(--dark);
+            font-size: 18px;
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #3a8b5f 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Personalization Studio */
+        .personalization-studio {
+            padding: 80px 0;
+        }
+        
+        .studio-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+        
+        .preview-area {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .product-preview {
+            height: 400px;
+            background: var(--light-gray);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .preview-product {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+        
+        .personalized-text {
+            position: absolute;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .customization-panel {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .customization-options {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .option-group {
+            margin-bottom: 20px;
+        }
+        
+        .option-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .option-group input, .option-group select, .option-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .option-group input:focus, .option-group select:focus, .option-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .color-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: transform 0.3s;
+        }
+        
+        .color-option.active {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .font-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .font-option {
+            padding: 10px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .font-option.active {
+            border-color: var(--primary);
+            background: var(--light);
+        }
+        
+        .font-script { font-family: 'Dancing Script', cursive; }
+        .font-modern { font-family: 'Poppins', sans-serif; }
+        .font-classic { font-family: 'Playfair Display', serif; }
+        
+        .upload-area {
+            border: 2px dashed var(--light-gray);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+        }
+        
+        .upload-area i {
+            font-size: 2rem;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+        
+        .personalization-features {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-block {
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .newsletter input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin: 15px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .studio-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .font-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-img"></div>
+                <div class="logo-text">Sohum<span>Gifts</span></div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="corporate-gifts.html">Corporate Gifting</a></li>
+                    <li><a href="personalization.html" class="active">Personalization</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Personalization Studio</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / <span>Personalization Studio</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personalization Studio -->
+    <section class="personalization-studio">
+        <div class="container studio-container">
+            <!-- Preview Area -->
+            <div class="preview-area">
+                <h3>Live Preview</h3>
+                <div class="product-preview">
+                    <div class="preview-product">🎁</div>
+                    <div class="personalized-text" id="previewText">Your Special Message</div>
+                </div>
+                <p>See your customization in real-time. Perfect for gifts that speak from the heart.</p>
+            </div>
+            
+            <!-- Customization Panel -->
+            <div class="customization-panel">
+                <h3>Customize Your Gift</h3>
+                <div class="customization-options">
+                    <div class="option-group">
+                        <label for="personalText">Personalized Text</label>
+                        <input type="text" id="personalText" placeholder="Enter your special message" value="Your Special Message">
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>Text Color</label>
+                        <div class="color-options">
+                            <div class="color-option active" style="background: #2a6b3f;" data-color="#2a6b3f"></div>
+                            <div class="color-option" style="background: #d4af37;" data-color="#d4af37"></div>
+                            <div class="color-option" style="background: #9c6f44;" data-color="#9c6f44"></div>
+                            <div class="color-option" style="background: #e12d59;" data-color="#e12d59"></div>
+                            <div class="color-option" style="background: #1a1a1a;" data-color="#1a1a1a"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>Font Style</label>
+                        <div class="font-options">
+                            <div class="font-option font-script active" data-font="Dancing Script">Elegant Script</div>
+                            <div class="font-option font-modern" data-font="Poppins">Modern Sans</div>
+                            <div class="font-option font-classic" data-font="Playfair Display">Classic Serif</div>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <label for="fontSize">Font Size</label>
+                        <input type="range" id="fontSize" min="16" max="48" value="32">
+                    </div>
+                    
+                    <div class="option-group">
+                        <label>Upload Custom Image/Logo</label>
+                        <div class="upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload your image or logo</p>
+                            <input type="file" style="display: none;" id="fileUpload">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-block" id="addToCart">Add Personalized Item to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="personalization-features">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 50px;">Why Choose Our Personalization?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Professional Quality</h3>
+                    <p>High-quality engraving, printing, and embroidery that lasts for years.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Fast Turnaround</h3>
+                    <p>Most personalized items ready within 2-3 business days.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Live Preview</h3>
+                    <p>See exactly how your personalized gift will look before ordering.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Quality Guarantee</h3>
+                    <p>100% satisfaction guarantee on all personalized items.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Free Shipping</h3>
+                    <p>Free shipping on personalized orders over ₹1999.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Expert Support</h3>
+                    <p>Our team helps you create the perfect personalized gift.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="corporate-gifts.html">Corporate Gifts</a></li>
+                        <li><a href="personalization.html">Personalized Gifts</a></li>
+                        <li><a href="lifestyle-gifts.html">Lifestyle & Premium</a></li>
+                        <li><a href="home-decor.html">Home Décor</a></li>
+                        <li><a href="festive-gifts.html">Festive Specials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="tracking.html">Track Order</a></li>
+                        <li><a href="shipping.html">Shipping Information</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About Sohum</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="philosophy.html">The Sohum Philosophy</a></li>
+                        <li><a href="sustainability.html">Sustainability</a></li>
+                        <li><a href="press.html">Press</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive inspiration, gift ideas, and special offers.</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email address">
+                        <button class="btn" style="width: 100%;">Subscribe</button>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 Sohum Gifts. All Rights Reserved. | <a href="privacy.html" style="color: #ccc;">Privacy Policy</a> | <a href="terms.html" style="color: #ccc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const previewText = document.getElementById('previewText');
+            const personalText = document.getElementById('personalText');
+            const colorOptions = document.querySelectorAll('.color-option');
+            const fontOptions = document.querySelectorAll('.font-option');
+            const fontSize = document.getElementById('fontSize');
+            const uploadArea = document.querySelector('.upload-area');
+            const fileUpload = document.getElementById('fileUpload');
+            const addToCart = document.getElementById('addToCart');
+            const cartCount = document.querySelector('.cart-count');
+            let count = 3;
+            
+            // Text input update
+            personalText.addEventListener('input', function() {
+                previewText.textContent = this.value || 'Your Special Message';
+            });
+            
+            // Color selection
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    colorOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    previewText.style.color = this.getAttribute('data-color');
+                });
+            });
+            
+            // Font selection
+            fontOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    fontOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    previewText.style.fontFamily = this.getAttribute('data-font');
+                });
+            });
+            
+            // Font size
+            fontSize.addEventListener('input', function() {
+                previewText.style.fontSize = this.value + 'px';
+            });
+            
+            // File upload
+            uploadArea.addEventListener('click', function() {
+                fileUpload.click();
+            });
+            
+            fileUpload.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    uploadArea.innerHTML = '<i class="fas fa-check"></i><p>Image uploaded successfully!</p>';
+                }
+            });
+            
+            // Add to cart
+            addToCart.addEventListener('click', function() {
+                count++;
+                cartCount.textContent = count;
+                
+                // Animation
+                cartCount.style.transform = 'scale(1.5)';
+                setTimeout(() => {
+                    cartCount.style.transform = 'scale(1)';
+                }, 300);
+                
+                // Success message
+                alert('Your personalized item has been added to cart!');
+            });
+        });
+    </script>
+</body>
+</html>

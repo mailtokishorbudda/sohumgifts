@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Gifting | Sohum Gifts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reuse all CSS from previous pages */
+        :root {
+            --primary: #2a6b3f;
+            --secondary: #d4af37;
+            --accent: #9c6f44;
+            --light: #f8f5f0;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --valentine: #e12d59;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-img:before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%, 50% 0);
+            opacity: 0.8;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-icons a {
+            margin-left: 20px;
+            color: var(--dark);
+            font-size: 18px;
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #3a8b5f 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        /* Corporate Hero */
+        .corporate-hero {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .corporate-hero h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 30px;
+        }
+        
+        .corporate-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--gray);
+        }
+        
+        /* Corporate Solutions */
+        .corporate-solutions {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+        
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .solution-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .solution-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+        
+        .solution-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* Corporate Packages */
+        .corporate-packages {
+            padding: 80px 0;
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .package-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .package-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #3a8b5f 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .package-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .package-price {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .package-features {
+            padding: 30px;
+        }
+        
+        .package-features ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .package-features ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .package-features ul li:before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Case Studies */
+        .case-studies {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+        
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .case-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .case-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .case-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .case-content {
+            padding: 30px;
+        }
+        
+        .case-content h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        /* Consultation Form */
+        .consultation-form {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, #3a8b5f 100%);
+            color: white;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-container h2 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-block {
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .newsletter input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin: 15px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .solutions-grid, .packages-grid, .case-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-img"></div>
+                <div class="logo-text">Sohum<span>Gifts</span></div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="corporate-gifts.html" class="active">Corporate Gifting</a></li>
+                    <li><a href="personalization.html">Personalization</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Corporate Gifting</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / <span>Corporate Gifting</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Corporate Hero -->
+    <section class="corporate-hero">
+        <div class="container">
+            <h2>Elevate Your Business Relationships</h2>
+            <p>Impress clients, reward employees, and strengthen partnerships with our curated corporate gifting solutions. We handle everything from customization to delivery across India.</p>
+            <a href="#consultation" class="btn">Request Free Consultation</a>
+        </div>
+    </section>
+
+    <!-- Corporate Solutions -->
+    <section class="corporate-solutions">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 40px;">Comprehensive Corporate Solutions</h2>
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Employee Recognition</h3>
+                    <p>Boost morale and retention with meaningful gifts for work anniversaries, achievements, and festivals.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Client Appreciation</h3>
+                    <p>Strengthen business relationships with premium gifts for Diwali, New Year, and special occasions.</p>
+                </div>
+                
+                <div class="solution-card">
+                    <div class="solution-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Festive Campaigns</h3>
+                    <p>Complete gifting solutions for corporate festivals, product launches, and marketing campaigns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Corporate Packages -->
+    <section class="corporate-packages">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 40px;">Corporate Gifting Packages</h2>
+            <div class="packages-grid">
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3>Starter Package</h3>
+                        <div class="package-price">₹499*</div>
+                        <small>per gift</small>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li>Up to 100 gifts</li>
+                            <li>Standard personalization</li>
+                            <li>Basic packaging</li>
+                            <li>5 cities delivery</li>
+                            <li>Email support</li>
+                        </ul>
+                        <button class="btn btn-block">Select Package</button>
+                    </div>
+                </div>
+                
+                <div class="package-card">
+                    <div class="package-badge">Most Popular</div>
+                    <div class="package-header">
+                        <h3>Professional Package</h3>
+                        <div class="package-price">₹899*</div>
+                        <small>per gift</small>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li>100-500 gifts</li>
+                            <li>Advanced personalization</li>
+                            <li>Premium packaging</li>
+                            <li>15 cities delivery</li>
+                            <li>Dedicated account manager</li>
+                            <li>Branding options</li>
+                        </ul>
+                        <button class="btn btn-block">Select Package</button>
+                    </div>
+                </div>
+                
+                <div class="package-card">
+                    <div class="package-header">
+                        <h3>Enterprise Package</h3>
+                        <div class="package-price">₹1,499*</div>
+                        <small>per gift</small>
+                    </div>
+                    <div class="package-features">
+                        <ul>
+                            <li>500+ gifts</li>
+                            <li>Full customization</li>
+                            <li>Luxury packaging</li>
+                            <li>Pan-India delivery</li>
+                            <li>Priority support</li>
+                            <li>Custom gift design</li>
+                            <li>Analytics dashboard</li>
+                        </ul>
+                        <button class="btn btn-block">Select Package</button>
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: var(--gray);">*Prices vary based on customization and quantity</p>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="case-studies">
+        <div class="container">
+            <h2 style="text-align: center; color: var(--primary); margin-bottom: 40px;">Success Stories</h2>
+            <div class="case-grid">
+                <div class="case-card">
+                    <div class="case-img">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Tech Company">
+                    </div>
+                    <div class="case-content">
+                        <h4>Tech Solutions Inc.</h4>
+                        <p>"Sohum helped us create a memorable Diwali campaign for 500+ clients. The personalized gifts strengthened our client relationships significantly."</p>
+                        <p><strong>45% increase</strong> in client retention</p>
+                    </div>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-img">
+                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Financial Services">
+                    </div>
+                    <div class="case-content">
+                        <h4>Global Finance Partners</h4>
+                        <p>"Their employee recognition program gifts have boosted our team morale. The quality and personalization exceeded expectations."</p>
+                        <p><strong>30% improvement</strong> in employee satisfaction</p>
+                    </div>
+                </div>
+                
+                <div class="case-card">
+                    <div class="case-img">
+                        <img src="https://images.unsplash.com/photo-1551830893-b57bfc0f01d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Healthcare">
+                    </div>
+                    <div class="case-content">
+                        <h4>MediCare Hospitals</h4>
+                        <p>"From doctors' day to annual celebrations, Sohum delivers consistent quality. Their bulk delivery system is incredibly efficient."</p>
+                        <p><strong>500+ gifts</strong> delivered across 25 locations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation Form -->
+    <section class="consultation-form" id="consultation">
+        <div class="container">
+            <div class="form-container">
+                <h2>Request a Free Consultation</h2>
+                <form id="corporateForm">
+                    <div class="form-group">
+                        <label for="companyName">Company Name</label>
+                        <input type="text" id="companyName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="contactName">Your Name</label>
+                        <input type="text" id="contactName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="giftPurpose">Gifting Purpose</label>
+                        <select id="giftPurpose" required>
+                            <option value="">Select Purpose</option>
+                            <option value="employee">Employee Recognition</option>
+                            <option value="client">Client Appreciation</option>
+                            <option value="festive">Festive Campaign</option>
+                            <option value="event">Corporate Event</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="giftQuantity">Approximate Quantity</label>
+                        <select id="giftQuantity" required>
+                            <option value="">Select Quantity</option>
+                            <option value="1-50">1-50 gifts</option>
+                            <option value="51-100">51-100 gifts</option>
+                            <option value="101-500">101-500 gifts</option>
+                            <option value="500+">500+ gifts</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Additional Requirements</label>
+                        <textarea id="message" rows="4" placeholder="Tell us about your specific needs..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">Request Consultation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="corporate-gifts.html">Corporate Gifts</a></li>
+                        <li><a href="personalization.html">Personalized Gifts</a></li>
+                        <li><a href="lifestyle-gifts.html">Lifestyle & Premium</a></li>
+                        <li><a href="home-decor.html">Home Décor</a></li>
+                        <li><a href="festive-gifts.html">Festive Specials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="tracking.html">Track Order</a></li>
+                        <li><a href="shipping.html">Shipping Information</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About Sohum</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="philosophy.html">The Sohum Philosophy</a></li>
+                        <li><a href="sustainability.html">Sustainability</a></li>
+                        <li><a href="press.html">Press</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive inspiration, gift ideas, and special offers.</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email address">
+                        <button class="btn" style="width: 100%;">Subscribe</button>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 Sohum Gifts. All Rights Reserved. | <a href="privacy.html" style="color: #ccc;">Privacy Policy</a> | <a href="terms.html" style="color: #ccc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const corporateForm = document.getElementById('corporateForm');
+            const cartCount = document.querySelector('.cart-count');
+            let count = 3;
+            
+            // Form submission
+            corporateForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Thank you for your interest! Our corporate team will contact you within 24 hours.');
+                this.reset();
+            });
+            
+            // Package selection
+            const packageButtons = document.querySelectorAll('.package-card .btn');
+            packageButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const packageName = this.closest('.package-card').querySelector('h3').textContent;
+                    alert(`Thank you for selecting the ${packageName}! Our team will contact you with custom pricing.`);
+                });
+            });
+            
+            // Cart animation
+            setInterval(() => {
+                count = Math.max(3, count + Math.floor(Math.random() * 2) - 1);
+                cartCount.textContent = count;
+                cartCount.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    cartCount.style.transform = 'scale(1)';
+                }, 300);
+            }, 15000);
+        });
+    </script>
+</body>
+</html>

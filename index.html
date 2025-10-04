@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sohum Gifts | Infinite Gifts. Infinite Smiles.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2a6b3f;
+            --secondary: #d4af37;
+            --accent: #9c6f44;
+            --light: #f8f5f0;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --valentine: #e12d59;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-img:before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%, 50% 0);
+            opacity: 0.8;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-icons a {
+            margin-left: 20px;
+            color: var(--dark);
+            font-size: 18px;
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1498&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            position: relative;
+        }
+        
+        .valentine-ribbon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--valentine);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            transform: rotate(5deg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        
+        .valentine-ribbon:after {
+            content: "";
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 10px solid var(--valentine);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 5;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .search-bar {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px 0 0 50px;
+            font-size: 16px;
+        }
+        
+        .search-bar button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 50px 50px 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-valentine {
+            background: var(--valentine);
+            margin-left: 15px;
+        }
+        
+        .btn-valentine:hover {
+            background: #c41e3a;
+        }
+        
+        /* Valentine Special Section */
+        .valentine-special {
+            padding: 60px 0;
+            background: linear-gradient(135deg, #fff5f5 0%, #f8f5f0 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .valentine-special:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #e12d59, #ff9faf, #e12d59);
+        }
+        
+        .valentine-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .valentine-content {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            text-align: left;
+        }
+        
+        .valentine-content h2 {
+            font-size: 2.5rem;
+            color: var(--valentine);
+            margin-bottom: 20px;
+        }
+        
+        .valentine-image {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+        
+        .valentine-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .valentine-badge {
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            background: var(--valentine);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            transform: rotate(15deg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            display: inline-block;
+        }
+        
+        .section-title h2:after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background: var(--secondary);
+            margin: 10px auto 0;
+        }
+        
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-ribbon {
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: var(--valentine);
+            color: white;
+            padding: 5px 30px;
+            font-size: 12px;
+            font-weight: 600;
+            transform: rotate(45deg);
+            z-index: 5;
+            width: 120px;
+            text-align: center;
+        }
+        
+        .category-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .category-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .category-card:hover .category-img img {
+            transform: scale(1.1);
+        }
+        
+        .category-content {
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .category-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* Featured Products - UPDATED STYLES */
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+        
+        .wishlist-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+        
+        .wishlist-btn.active {
+            color: var(--valentine);
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .product-rating {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .current-price {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-right: 10px;
+        }
+        
+        .original-price {
+            font-size: 1rem;
+            color: var(--gray);
+            text-decoration: line-through;
+            margin-right: 10px;
+        }
+        
+        .discount-badge {
+            background: var(--valentine);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .add-to-cart-btn {
+            flex: 1;
+            padding: 10px 0;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: var(--secondary);
+        }
+        
+        .quick-view {
+            padding: 10px 15px;
+            background: var(--light-gray);
+            color: var(--dark);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-view:hover {
+            background: var(--gray);
+            color: white;
+        }
+        
+        /* Video Section */
+        .video-section {
+            padding: 60px 0;
+            background: var(--light-gray);
+        }
+        
+        .video-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .video-container video {
+            width: 100%;
+            display: block;
+        }
+        
+        /* Statistics Section */
+        .stats-section {
+            padding: 60px 0;
+            background: linear-gradient(to right, var(--primary), #3a8b5f);
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .stat {
+            padding: 20px;
+        }
+        
+        .stat h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .stat p {
+            font-size: 1.1rem;
+        }
+        
+        /* Catalogue Access Section */
+        .catalogue-section {
+            padding: 60px 0;
+            background: var(--light);
+        }
+        
+        .catalogue-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .catalogue-container h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .otp-section {
+            display: none;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Media Mentions Section */
+        .media-section {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .media-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .media-logo {
+            height: 60px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+        
+        .media-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        
+        /* Brands Section */
+        .brands-section {
+            padding: 60px 0;
+            background: var(--light-gray);
+        }
+        
+        .brand-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .brand-logo {
+            height: 50px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+        
+        .brand-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        
+        /* Global Distribution Badge */
+        .global-badge {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            z-index: 999;
+            max-width: 250px;
+        }
+        
+        .global-badge img {
+            width: 40px;
+            margin-right: 15px;
+        }
+        
+        .global-badge p {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Personalization Section */
+        .personalization {
+            background: linear-gradient(to right, var(--primary), #3a8b5f);
+            color: white;
+            padding: 60px 0;
+            margin: 60px 0;
+        }
+        
+        .personalization-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .personalization-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+        
+        .personalization-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .personalization-demo {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .preview-box {
+            height: 200px;
+            background: var(--light-gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .preview-text {
+            font-size: 24px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+        
+        .customization-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .customization-options input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        /* Corporate Gifting */
+        .corporate {
+            padding: 60px 0;
+            background: var(--light-gray);
+        }
+        
+        .corporate-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .corporate-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+        
+        .corporate-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .corporate-features {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            margin-right: 20px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 60px 0;
+            background: white;
+        }
+        
+        .testimonial-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            text-align: center;
+            padding: 30px;
+            background: var(--light);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Under Construction Page */
+        .construction {
+            text-align: center;
+            padding: 100px 20px;
+            flex: 1;
+        }
+        
+        .construction i {
+            font-size: 5rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+        }
+        
+        .construction h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .construction p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: var(--gray);
+        }
+        
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 50px;
+            padding: 10px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            z-index: 999;
+        }
+        
+        .music-player button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        .music-player span {
+            font-size: 14px;
+            color: var(--dark);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .newsletter input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin: 15px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .personalization-content, .corporate-content, .valentine-container {
+                flex-direction: column;
+            }
+            
+            .personalization-text, .corporate-text, .valentine-content {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            
+            .categories, .products {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .btn-valentine {
+                margin-left: 0;
+                margin-top: 15px;
+            }
+            
+            .global-badge {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                margin: 20px auto;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-img"></div>
+                <div class="logo-text">Sohum<span>Gifts</span></div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="corporate.html">Corporate Gifting</a></li>
+                    <li><a href="personalization.html">Personalization</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Homepage Content -->
+        <div id="homepage-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="valentine-ribbon">Valentine's Week Special!</div>
+                <div class="hero-content">
+                    <h1>Infinite Gifts. Infinite Smiles.</h1>
+                    <p>Discover thoughtful presents, connected by spirit. Perfect for every occasion and imbued with meaning.</p>
+                    
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for gifts, occasions, or themes...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <a href="shop.html" class="btn">Explore Collections</a>
+                        <a href="valentine.html" class="btn btn-valentine">Valentine's Special</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Valentine Special Section -->
+            <section class="valentine-special">
+                <div class="container valentine-container">
+                    <div class="valentine-content">
+                        <h2>Valentine's Week Special</h2>
+                        <p>Express your love with our exclusive Valentine's collection. From romantic gifts to personalized tokens of affection, we have everything to make your special someone feel loved.</p>
+                        <p>Limited time offers with special packaging and free gifts!</p>
+                        <a href="valentine.html" class="btn btn-valentine">Shop Valentine's Collection</a>
+                    </div>
+                    <div class="valentine-image">
+                        <div class="valentine-badge">
+                            <div>30%</div>
+                            <div>OFF</div>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1517839131207-d843723341ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fHZhbGVudGluZSUyMGdpZnR8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&w=600&q=60" alt="Valentine's Special">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <h3>400+</h3>
+                            <p>Cities with Same Day Delivery</p>
+                        </div>
+                        <div class="stat">
+                            <h3>100+</h3>
+                            <p>Countries Served with Happiness</p>
+                        </div>
+                        <div class="stat">
+                            <h3>5 Million+</h3>
+                            <p>Gift Boxes Delivered Globally</p>
+                        </div>
+                        <div class="stat">
+                            <h3>150+</h3>
+                            <p>Countries Distributed Worldwide</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section class="container">
+                <div class="section-title">
+                    <h2>Shop By Category</h2>
+                </div>
+                
+                <div class="categories">
+                    <div class="category-card" onclick="navigateTo('corporate.html')">
+                        <div class="category-ribbon">Sale</div>
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Corporate Gifts">
+                        </div>
+                        <div class="category-content">
+                            <h3>Corporate & Promotional Gifting</h3>
+                            <a class="btn" style="padding: 8px 20px; font-size: 14px;">Explore</a>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" onclick="navigateTo('lifestyle.html')">
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1556156653-e5a7c69cc263?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=871&q=80" alt="Lifestyle Gifts">
+                        </div>
+                        <div class="category-content">
+                            <h3>Lifestyle & Premium Gifts</h3>
+                            <a class="btn" style="padding: 8px 20px; font-size: 14px;">Explore</a>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" onclick="navigateTo('home-decor.html')">
+                        <div class="category-ribbon">New</div>
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=958&q=80" alt="Home Decor">
+                        </div>
+                        <div class="category-content">
+                            <h3>Household & Home Décor</h3>
+                            <a class="btn" style="padding: 8px 20px; font-size: 14px;">Explore</a>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" onclick="navigateTo('electronics.html')">
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1022&q=80" alt="Electronic Gifts">
+                        </div>
+                        <div class="category-content">
+                            <h3>Electronic & Smart Gifts</h3>
+                            <a class="btn" style="padding: 8px 20px; font-size: 14px;">Explore</a>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" onclick="navigateTo('toys.html')">
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Toys & Games">
+                        </div>
+                        <div class="category-content">
+                            <h3>Toys, Games & Educational</h3>
+                            <a class="btn" style="padding: 8px 20px; font-size: 14px;">Explore</a>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card" onclick="navigateTo('gourmet.html')">
+                        <div class="category-ribbon">Popular</div>
+                        <div class="category-img">
+                            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Gourmet Hampers">
+                        </div>
+                        <div class="category-content">
+                            <h3>Food & Gourmet Hampers</h3>
+                            <a class="btn" style="padding: 8px 20px; font-size: 14px;">Explore</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Video Section -->
+            <section class="video-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Discover Sohum Gifts</h2>
+                    </div>
+                    <div class="video-container">
+                        <video controls poster="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1498&q=80">
+                            <source src="https://assets.mixkit.co/videos/preview/mixkit-gift-box-on-a-table-43295-large.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Products - UPDATED -->
+            <section class="container">
+                <div class="section-title">
+                    <h2>Featured Products</h2>
+                </div>
+                
+                <div class="products">
+                    <div class="product-card">
+                        <div class="product-badge">Bestseller</div>
+                        <div class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1600954700722-c6b7be8a0799?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Personalized Jewelry Box">
+                        </div>
+                        <div class="product-content">
+                            <h3>Personalized Jewelry Box</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>(4.5)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">₹2,499</span>
+                                <span class="original-price">₹4,999</span>
+                                <span class="discount-badge">50% OFF</span>
+                            </div>
+                            <div class="product-actions">
+                                <button class="add-to-cart-btn">Add to Cart</button>
+                                <button class="quick-view">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-badge">New</div>
+                        <div class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=812&q=80" alt="Ayurvedic Wellness Hamper">
+                        </div>
+                        <div class="product-content">
+                            <h3>Ayurvedic Wellness Hamper</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span>(4.0)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">₹3,999</span>
+                                <span class="original-price">₹7,999</span>
+                                <span class="discount-badge">50% OFF</span>
+                            </div>
+                            <div class="product-actions">
+                                <button class="add-to-cart-btn">Add to Cart</button>
+                                <button class="quick-view">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Corporate Gift Set">
+                        </div>
+                        <div class="product-content">
+                            <h3>Corporate Gift Set</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>(5.0)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">₹1,799</span>
+                                <span class="original-price">₹3,599</span>
+                                <span class="discount-badge">50% OFF</span>
+                            </div>
+                            <div class="product-actions">
+                                <button class="add-to-cart-btn">Add to Cart</button>
+                                <button class="quick-view">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card">
+                        <div class="product-badge">-15%</div>
+                        <div class="wishlist-btn" onclick="toggleWishlist(this)">
+                            <i class="far fa-heart"></i>
+                        </div>
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Handcrafted Decor">
+                        </div>
+                        <div class="product-content">
+                            <h3>Handcrafted Decor</h3>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <i class="far fa-star"></i>
+                                <span>(3.5)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="current-price">₹4,499</span>
+                                <span class="original-price">₹5,299</span>
+                                <span class="discount-badge">15% OFF</span>
+                            </div>
+                            <div class="product-actions">
+                                <button class="add-to-cart-btn">Add to Cart</button>
+                                <button class="quick-view">Quick View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Catalogue Access Section -->
+            <section class="catalogue-section">
+                <div class="container">
+                    <div class="catalogue-container">
+                        <h2>Download Our Complete Catalogue</h2>
+                        <form id="catalogue-form">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                            </div>
+                            <button type="button" class="btn" onclick="sendOTP()" style="width: 100%;">Verify Phone</button>
+                            
+                            <div class="otp-section" id="otp-section">
+                                <div class="form-group">
+                                    <label for="otp">Enter OTP</label>
+                                    <input type="text" id="otp" placeholder="Enter 6-digit OTP" maxlength="6" required>
+                                </div>
+                                <button type="submit" class="btn" style="width: 100%; background: var(--secondary);">Access Catalogue</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Media Mentions Section -->
+            <section class="media-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>As Featured In</h2>
+                    </div>
+                    <div class="media-logos">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Times_of_India_logo.svg/2560px-Times_of_India_logo.svg.png" alt="Times of India" class="media-logo" style="height: 40px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/The_Economic_Times_logo.svg/2560px-The_Economic_Times_logo.svg.png" alt="Economic Times" class="media-logo" style="height: 40px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Vogue_Logo.svg/2560px-Vogue_Logo.svg.png" alt="Vogue" class="media-logo" style="height: 40px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/YourStory_Logo.jpg/2560px-YourStory_Logo.jpg" alt="Your Story" class="media-logo" style="height: 40px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Business_World_logo.png/800px-Business_World_logo.png" alt="Business World" class="media-logo" style="height: 40px;">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Brands Section -->
+            <section class="brands-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Brands That Trust Us</h2>
+                    </div>
+                    <div class="brand-logos">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/2560px-Google_2015_logo.svg.png" alt="Google" class="brand-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/488px-Apple_logo_black.svg.png" alt="Apple" class="brand-logo" style="height: 40px;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amazon_logo.svg/2560px-Amazon_logo.svg.png" alt="Amazon" class="brand-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/2048px-Microsoft_logo.svg.png" alt="Microsoft" class="brand-logo">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/IBM_logo.svg/2560px-IBM_logo.svg.png" alt="IBM" class="brand-logo">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personalization Section -->
+            <section class="personalization">
+                <div class="container personalization-content">
+                    <div class="personalization-text">
+                        <h2>Make It Meaningfully Yours</h2>
+                        <p>Our unique personalization process allows you to create gifts that truly reflect your thoughtfulness and care. Each personalized item is crafted with attention to detail and infused with the spirit of Sohum.</p>
+                        <p>Add names, special dates, heartfelt messages, or even upload custom artwork to create a gift that will be cherished forever.</p>
+                        <a href="personalization.html" class="btn" style="background: white; color: var(--primary); margin-top: 20px;">Try Our Personalization Studio</a>
+                    </div>
+                    
+                    <div class="personalization-demo">
+                        <div class="preview-box">
+                            <div class="preview-text">Your Text Here</div>
+                        </div>
+                        
+                        <div class="customization-options">
+                            <input type="text" placeholder="Enter text to personalize">
+                            <select>
+                                <option>Select Font</option>
+                                <option>Elegant Script</option>
+                                <option>Modern Sans</option>
+                                <option>Classic Serif</option>
+                            </select>
+                            <input type="color" value="#2a6b3f">
+                            <button class="btn">Apply Changes</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Corporate Gifting -->
+            <section class="corporate">
+                <div class="container corporate-content">
+                    <div class="corporate-text">
+                        <h2>Corporate Gifting Made Simple</h2>
+                        <p>Impress your clients, reward your employees, and strengthen your business relationships with our curated corporate gifting solutions. We handle everything from customization to delivery across India.</p>
+                        <p>Our dedicated corporate team will work with you to create gift programs that align with your brand values and budget.</p>
+                        <a href="corporate.html" class="btn" style="margin-top: 20px;">Request a Consultation</a>
+                    </div>
+                    
+                    <div class="corporate-features">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h3>Dedicated Account Manager</h3>
+                                <p>Personalized service for all your gifting needs</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div>
+                                <h3>Bulk Delivery</h3>
+                                <p>We handle shipping across multiple locations</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div>
+                                <h3>Branding Options</h3>
+                                <p>Add your logo and branding to gifts</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="testimonials">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>What Our Customers Say</h2>
+                    </div>
+                    
+                    <div class="testimonial-container">
+                        <div class="testimonial">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=387&q=80" alt="Customer">
+                            <p class="testimonial-text">"The personalized jewelry box I ordered was even more beautiful in person. The craftsmanship is exceptional, and the personalization made it a truly special gift for my wife's birthday."</p>
+                            <p class="testimonial-author">- Rajesh Kumar, Mumbai</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Other Pages Content (Hidden by default) -->
+        <div id="other-pages-content" style="display: none;">
+            <section class="construction">
+                <i class="fas fa-tools"></i>
+                <h2>Page Under Construction</h2>
+                <p>We're working hard to bring you an amazing experience. This page will be available soon with our complete collection of thoughtful gifts.</p>
+                <a href="index.html" class="btn">Return to Homepage</a>
+            </section>
+        </div>
+    </main>
+
+    <!-- Global Distribution Badge -->
+    <div class="global-badge">
+        <img src="https://cdn-icons-png.flaticon.com/512/323/323329.png" alt="Global Distribution">
+        <p>Globally Distributed to 150+ Countries</p>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button id="music-toggle"><i class="fas fa-play"></i></button>
+        <span>Meditation song</span>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="corporate.html">Corporate Gifts</a></li>
+                        <li><a href="personalization.html">Personalized Gifts</a></li>
+                        <li><a href="lifestyle.html">Lifestyle & Premium</a></li>
+                        <li><a href="home-decor.html">Home Décor</a></li>
+                        <li><a href="festive.html">Festive Specials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="tracking.html">Track Order</a></li>
+                        <li><a href="shipping.html">Shipping Information</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About Sohum</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="philosophy.html">The Sohum Philosophy</a></li>
+                        <li><a href="sustainability.html">Sustainability</a></li>
+                        <li><a href="press.html">Press</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive inspiration, gift ideas, and special offers.</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email address">
+                        <button class="btn" style="width: 100%;">Subscribe</button>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 Sohum Gifts. All Rights Reserved. | <a href="privacy.html" style="color: #ccc;">Privacy Policy</a> | <a href="terms.html" style="color: #ccc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Personalization demo interaction
+            const textInput = document.querySelector('.customization-options input[type="text"]');
+            const previewText = document.querySelector('.preview-text');
+            
+            if (textInput && previewText) {
+                textInput.addEventListener('input', function() {
+                    previewText.textContent = this.value || 'Your Text Here';
+                });
+            }
+            
+            // Add to cart animation
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+            const cartCount = document.querySelector('.cart-count');
+            let count = 3;
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    count++;
+                    cartCount.textContent = count;
+                    
+                    // Simple animation
+                    cartCount.style.transform = 'scale(1.5)';
+                    setTimeout(() => {
+                        cartCount.style.transform = 'scale(1)';
+                    }, 300);
+                });
+            });
+            
+            // Music player functionality
+            const musicToggle = document.getElementById('music-toggle');
+            const backgroundMusic = document.getElementById('background-music');
+            let musicPlaying = false;
+            
+            // Auto-play music when page loads
+            window.addEventListener('load', function() {
+                // Create audio element if not exists
+                if (!backgroundMusic) {
+                    const audio = document.createElement('audio');
+                    audio.id = 'background-music';
+                    audio.loop = true;
+                    audio.src = 'https://cdn.pixabay.com/download/audio/2022/03/15/audio_f7e9c69f1b.mp3?filename=relaxing-meditation-112191.mp3';
+                    document.body.appendChild(audio);
+                }
+                
+                // Try to play music
+                const audio = document.getElementById('background-music');
+                audio.play().then(() => {
+                    musicPlaying = true;
+                    musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                }).catch(err => {
+                    console.log('Auto-play was prevented:', err);
+                    // If auto-play is blocked, set up a user gesture to start playback
+                    document.body.addEventListener('click', function() {
+                        if (!musicPlaying) {
+                            audio.play().then(() => {
+                                musicPlaying = true;
+                                musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                            });
+                        }
+                    }, { once: true });
+                });
+            });
+            
+            musicToggle.addEventListener('click', function() {
+                const audio = document.getElementById('background-music');
+                if (musicPlaying) {
+                    audio.pause();
+                    musicToggle.innerHTML = '<i class="fas fa-play"></i>';
+                    musicPlaying = false;
+                } else {
+                    audio.play();
+                    musicToggle.innerHTML = '<i class="fas fa-pause"></i>';
+                    musicPlaying = true;
+                }
+            });
+        });
+        
+        // Navigation function for category cards
+        function navigateTo(page) {
+            // Hide homepage content
+            document.getElementById('homepage-content').style.display = 'none';
+            
+            // Show other pages content
+            document.getElementById('other-pages-content').style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Update page title
+            document.title = "Sohum Gifts | " + page.charAt(0).toUpperCase() + page.slice(1).replace('.html', '').replace('-', ' ');
+        }
+        
+        // Toggle wishlist function
+        function toggleWishlist(button) {
+            const icon = button.querySelector('i');
+            if (icon.classList.contains('far')) {
+                icon.classList.remove('far');
+                icon.classList.add('fas');
+                button.classList.add('active');
+            } else {
+                icon.classList.remove('fas');
+                icon.classList.add('far');
+                button.classList.remove('active');
+            }
+        }
+        
+        // OTP verification function
+        function sendOTP() {
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            
+            if (!phone || !email) {
+                alert('Please enter both email and phone number');
+                return;
+            }
+            
+            // Simulate OTP sending
+            document.getElementById('otp-section').style.display = 'block';
+            alert('OTP has been sent to your phone number');
+        }
+        
+        // Form submission
+        document.getElementById('catalogue-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const otp = document.getElementById('otp').value;
+            
+            if (otp.length !== 6) {
+                alert('Please enter a valid 6-digit OTP');
+                return;
+            }
+            
+            // Simulate OTP verification
+            alert('Catalogue access granted! You will receive the download link in your email.');
+            document.getElementById('catalogue-form').reset();
+            document.getElementById('otp-section').style.display = 'none';
+        });
+    </script>
+</body>
+</html>

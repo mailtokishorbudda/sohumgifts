@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | Sohum Gifts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2a6b3f;
+            --secondary: #d4af37;
+            --accent: #9c6f44;
+            --light: #f8f5f0;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --valentine: #e12d59;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo-img:before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 50%, 50% 0);
+            opacity: 0.8;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+        }
+        
+        .header-icons {
+            display: flex;
+            align-items: center;
+        }
+        
+        .header-icons a {
+            margin-left: 20px;
+            color: var(--dark);
+            font-size: 18px;
+            position: relative;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #3a8b5f 100%);
+            color: white;
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .breadcrumb {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .tracking-section {
+            padding: 80px 0;
+        }
+        
+        .tracking-form {
+            max-width: 600px;
+            margin: 0 auto 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tracking-form h2 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-block {
+            width: 100%;
+            text-align: center;
+        }
+        
+        .tracking-result {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: none;
+        }
+        
+        .tracking-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #3a8b5f 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .tracking-status {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .tracking-number {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .tracking-timeline {
+            padding: 40px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 25px;
+            top: 50px;
+            bottom: -30px;
+            width: 2px;
+            background: var(--light-gray);
+        }
+        
+        .timeline-item:last-child:before {
+            display: none;
+        }
+        
+        .timeline-item.completed:before {
+            background: var(--primary);
+        }
+        
+        .timeline-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--light-gray);
+            color: var(--gray);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .timeline-item.completed .timeline-icon {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .timeline-item.current .timeline-icon {
+            background: var(--secondary);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+        
+        .timeline-content {
+            flex: 1;
+        }
+        
+        .timeline-content h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-item.completed .timeline-content h4 {
+            color: var(--dark);
+        }
+        
+        .timeline-content p {
+            color: var(--gray);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-content .time {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .order-details {
+            background: var(--light-gray);
+            padding: 30px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .help-section {
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px;
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .newsletter input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+            
+            nav ul {
+                margin: 15px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 5px 10px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .tracking-form {
+                padding: 30px 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: left;
+            }
+            
+            .timeline-item:before {
+                left: 25px;
+                top: 50px;
+                bottom: -30px;
+            }
+            
+            .timeline-icon {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-img"></div>
+                <div class="logo-text">Sohum<span>Gifts</span></div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="corporate-gifts.html">Corporate Gifting</a></li>
+                    <li><a href="personalization.html">Personalization</a></li>
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="tracking.html" class="active">Track Order</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <a href="#"><i class="fas fa-search"></i></a>
+                <a href="#"><i class="fas fa-user"></i></a>
+                <a href="#">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Track Your Order</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / <span>Track Your Order</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="tracking-section">
+        <div class="container">
+            <div class="tracking-form">
+                <h2>Enter Your Tracking Details</h2>
+                <form id="trackingForm">
+                    <div class="form-group">
+                        <label for="orderNumber">Order Number *</label>
+                        <input type="text" id="orderNumber" placeholder="e.g., SOH-2023-12345" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" placeholder="Your registered email address" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-block">Track Order</button>
+                </form>
+                
+                <p style="text-align: center; margin-top: 20px; color: var(--gray);">
+                    Don't have your order number? <a href="contact.html" style="color: var(--primary);">Contact our support team</a>
+                </p>
+            </div>
+            
+            <div class="tracking-result" id="trackingResult">
+                <div class="tracking-header">
+                    <div class="tracking-status">Out for Delivery</div>
+                    <div class="tracking-number">Order #SOH-2023-98765</div>
+                </div>
+                
+                <div class="tracking-timeline">
+                    <div class="timeline-item completed">
+                        <div class="timeline-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Order Placed</h4>
+                            <p>Your order has been confirmed</p>
+                            <div class="time">Dec 10, 2023 - 10:30 AM</div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item completed">
+                        <div class="timeline-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Processing</h4>
+                            <p>Your order is being prepared</p>
+                            <div class="time">Dec 10, 2023 - 02:15 PM</div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item completed">
+                        <div class="timeline-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Shipped</h4>
+                            <p>Your order has left our facility</p>
+                            <div class="time">Dec 11, 2023 - 09:45 AM</div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item current">
+                        <div class="timeline-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Out for Delivery</h4>
+                            <p>Your order is with the delivery partner</p>
+                            <div class="time">Dec 12, 2023 - 08:30 AM</div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>Delivered</h4>
+                            <p>Your order has been delivered</p>
+                            <div class="time">Expected by EOD today</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-details">
+                    <h4 style="color: var(--primary); margin-bottom: 20px;">Order Details</h4>
+                    
+                    <div class="detail-row">
+                        <span>Product:</span>
+                        <span>Personalized Jewelry Box</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span>Quantity:</span>
+                        <span>1</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span>Shipping Address:</span>
+                        <span>123 Main Street, Bangalore</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span>Delivery Partner:</span>
+                        <span>BlueDart Express</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span>Tracking ID:</span>
+                        <span>BD123456789IN</span>
+                    </div>
+                    
+                    <div class="detail-row">
+                        <span>Estimated Delivery:</span>
+                        <span>Today by 6:00 PM</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="help-section">
+                <h3>Need Help With Your Order?</h3>
+                <p>Our customer support team is available to assist you with any questions about your order status or delivery.</p>
+                <div style="margin-top: 20px;">
+                    <a href="contact.html" class="btn">Contact Support</a>
+                    <a href="faq.html" class="btn" style="background: var(--secondary); margin-left: 15px;">View FAQ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Shop</h3>
+                    <ul>
+                        <li><a href="corporate-gifts.html">Corporate Gifts</a></li>
+                        <li><a href="personalization.html">Personalized Gifts</a></li>
+                        <li><a href="lifestyle-gifts.html">Lifestyle & Premium</a></li>
+                        <li><a href="home-decor.html">Home Décor</a></li>
+                        <li><a href="festive-gifts.html">Festive Specials</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <ul>
+                        <li><a href="tracking.html">Track Order</a></li>
+                        <li><a href="shipping.html">Shipping Information</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>About Sohum</h3>
+                    <ul>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="philosophy.html">The Sohum Philosophy</a></li>
+                        <li><a href="sustainability.html">Sustainability</a></li>
+                        <li><a href="press.html">Press</a></li>
+                        <li><a href="careers.html">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive inspiration, gift ideas, and special offers.</p>
+                    <div class="newsletter">
+                        <input type="email" placeholder="Your email address">
+                        <button class="btn" style="width: 100%;">Subscribe</button>
+                    </div>
+                    
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 Sohum Gifts. All Rights Reserved. | <a href="privacy.html" style="color: #ccc;">Privacy Policy</a> | <a href="terms.html" style="color: #ccc;">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const trackingForm = document.getElementById('trackingForm');
+            const trackingResult = document.getElementById('trackingResult');
+            const cartCount = document.querySelector('.cart-count');
+            let count = 3;
+            
+            // Form submission
+            trackingForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                trackingResult.style.display = 'block';
+                
+                // Scroll to results
+                trackingResult.scrollIntoView({ behavior: 'smooth' });
+            });
+            
+            // Cart animation
+            setInterval(() => {
+                count = Math.max(3, count + Math.floor(Math.random() * 2) - 1);
+                cartCount.textContent = count;
+                cartCount.style.transform = 'scale(1.3)';
+                setTimeout(() => {
+                    cartCount.style.transform = 'scale(1)';
+                }, 300);
+            }, 15000);
+        });
+    </script>
+</body>
+</html>
